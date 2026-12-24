@@ -32,6 +32,7 @@ coverage.xml
 *.cover
 .hypothesis/
 .pytest_cache/
+mutation/
 
 # IDEs
 .vscode/
@@ -51,3 +52,6 @@ bin
 api-sensors-response.json
 config/*
 !config/configuration.yaml
+duux.zip
+.release-build/
+mutants/

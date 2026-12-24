@@ -1,5 +1,14 @@
 """Unit tests for custom_components.duux.climate."""
 
+import pytest
+from homeassistant.components.climate.const import (
+    PRESET_BOOST,
+    SWING_OFF,
+    SWING_ON,
+    HVACMode,
+)
+from homeassistant.const import UnitOfTemperature
+
 from custom_components.duux import const
 from custom_components.duux.climate import (
     DuuxClimateAutoDiscovery,
@@ -9,12 +18,6 @@ from custom_components.duux.climate import (
     DuuxThreesixtyClimate,
     DuuxThreesixtyTwoClimate,
     async_setup_entry,
-)
-from homeassistant.components.climate.const import (
-    HVACMode,
-    PRESET_BOOST,
-    SWING_OFF,
-    SWING_ON,
 )
 
 
@@ -33,8 +36,9 @@ def test_edge_two_climate_properties(device_by_stid, make_coordinator, mock_api)
     coordinator = make_coordinator(device["latestData"]["fullData"])
     entity = DuuxEdgeTwoClimate(coordinator, mock_api, device)
 
-    assert entity.target_temperature == 21
-    assert entity.current_temperature == 19
+    assert entity.native_target_temperature == 21
+    assert entity._attr_native_temperature_unit == UnitOfTemperature.CELSIUS
+    assert entity.native_current_temperature == 19
     assert entity.hvac_mode == HVACMode.HEAT
     assert entity.preset_mode == entity.PRESET_HIGH  # heatin == 2
     assert entity.preset_modes == [
@@ -55,7 +59,7 @@ async def test_edge_two_climate_set_temperature(
     await entity.async_set_temperature(temperature=25)
 
     mock_api.set_temperature.assert_called_once_with(device["deviceId"], 25)
-    assert entity.target_temperature == 25
+    assert entity.native_target_temperature == 25
 
 
 async def test_edge_two_climate_set_hvac_mode_off_calls_set_power_false(
@@ -71,6 +75,21 @@ async def test_edge_two_climate_set_hvac_mode_off_calls_set_power_false(
     assert entity.hvac_mode == HVACMode.OFF
 
 
+async def test_edge_two_climate_set_hvac_mode_heat_calls_set_power_true(
+    device_by_stid, make_coordinator, mock_api, make_hass
+):
+    device = device_by_stid(50)
+    data = dict(device["latestData"]["fullData"])
+    data["power"] = 0
+    coordinator = make_coordinator(data)
+    entity = attach_hass(DuuxEdgeTwoClimate(coordinator, mock_api, device), make_hass())
+
+    await entity.async_set_hvac_mode(HVACMode.HEAT)
+
+    mock_api.set_power.assert_called_once_with(device["deviceId"], True)
+    assert entity.hvac_mode == HVACMode.HEAT
+
+
 async def test_edge_two_climate_set_preset_mode_boost(
     device_by_stid, make_coordinator, mock_api, make_hass
 ):
@@ -82,6 +101,33 @@ async def test_edge_two_climate_set_preset_mode_boost(
 
     mock_api.set_mode.assert_called_once_with(device["deviceId"], "3")
     assert entity.preset_mode == PRESET_BOOST
+
+
+async def test_edge_two_climate_set_preset_mode_low_sends_1(
+    device_by_stid, make_coordinator, mock_api, make_hass
+):
+    """PRESET_LOW must map to mode string '1', not a mutated value."""
+    device = device_by_stid(50)
+    coordinator = make_coordinator(device["latestData"]["fullData"])
+    entity = attach_hass(DuuxEdgeTwoClimate(coordinator, mock_api, device), make_hass())
+
+    await entity.async_set_preset_mode(entity.PRESET_LOW)
+
+    mock_api.set_mode.assert_called_once_with(device["deviceId"], "1")
+    assert entity.preset_mode == entity.PRESET_LOW
+
+
+async def test_edge_two_climate_set_preset_mode_updates_coordinator_state(
+    device_by_stid, make_coordinator, mock_api, make_hass
+):
+    device = device_by_stid(50)
+    coordinator = make_coordinator(device["latestData"]["fullData"])
+    entity = attach_hass(DuuxEdgeTwoClimate(coordinator, mock_api, device), make_hass())
+
+    await entity.async_set_preset_mode(entity.PRESET_HIGH)
+
+    assert coordinator.data["heatin"] == 2
+    assert entity.preset_mode == entity.PRESET_HIGH
 
 
 # ---------------------------------------------------------------------------
@@ -114,6 +160,8 @@ def test_threesixty_climate_discovers_presets_from_fixture(
     # _normalize_mode_name maps value "2"->ECO, "1"->COMFORT, "0"->BOOST
     assert set(entity.preset_modes) == {"eco", "comfort", "boost"}
     assert entity.preset_mode == "eco"  # mode == "2" in fixture
+    assert entity.min_temp == 5
+    assert entity.max_temp == 30
 
 
 async def test_threesixty_climate_set_preset_mode_sends_discovered_command(
@@ -141,6 +189,8 @@ def test_threesixty_two_climate_also_discovers_presets(
     entity = DuuxThreesixtyTwoClimate(coordinator, mock_api, device)
 
     assert entity.preset_mode == "comfort"  # mode == "1" in fixture
+    assert entity.min_temp == 18
+    assert entity.max_temp == 30
 
 
 # ---------------------------------------------------------------------------
@@ -197,7 +247,7 @@ async def test_async_setup_entry_dispatches_correct_entity_classes(
         d["deviceId"]: make_coordinator(d["latestData"]["fullData"])
         for d in devices_fixture
     }
-    entry = type("Entry", (), {"entry_id": "entry_1"})()
+    entry = type("Entry", (), {"entry_id": "entry_1", "options": {}})()
     fake_hass.data[const.DOMAIN] = {
         "entry_1": {
             "api": object(),
@@ -245,7 +295,7 @@ async def test_async_setup_entry_falls_back_to_autodiscovery_for_unknown_stid(
     }
     coordinators = {device["deviceId"]: make_coordinator({})}
 
-    entry = type("Entry", (), {"entry_id": "entry_1"})()
+    entry = type("Entry", (), {"entry_id": "entry_1", "options": {}})()
     fake_hass.data[const.DOMAIN] = {
         "entry_1": {
             "api": object(),
@@ -271,8 +321,8 @@ def test_north_climate_properties(device_by_stid, make_coordinator, mock_api):
     coordinator = make_coordinator(device["latestData"]["fullData"])
     entity = DuuxNorthClimate(coordinator, mock_api, device)
 
-    assert entity.target_temperature == 22
-    assert entity.current_temperature == 24
+    assert entity.native_target_temperature == 22
+    assert entity.native_current_temperature == 24
     assert entity.min_temp == 16
     assert entity.max_temp == 31
     assert entity.hvac_mode == HVACMode.COOL  # power=1, mode=1
@@ -290,7 +340,7 @@ def test_north_climate_properties(device_by_stid, make_coordinator, mock_api):
 
 
 def test_north_climate_hvac_mode_off_when_powered_off(
-        device_by_stid, make_coordinator, mock_api
+    device_by_stid, make_coordinator, mock_api
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator({**device["latestData"]["fullData"], "power": 0})
@@ -300,7 +350,7 @@ def test_north_climate_hvac_mode_off_when_powered_off(
 
 
 def test_north_climate_hvac_mode_unrecognised_code_falls_back_to_cool(
-        device_by_stid, make_coordinator, mock_api
+    device_by_stid, make_coordinator, mock_api
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator(
@@ -312,7 +362,7 @@ def test_north_climate_hvac_mode_unrecognised_code_falls_back_to_cool(
 
 
 async def test_north_climate_set_hvac_mode_off_calls_set_power_false(
-        device_by_stid, make_coordinator, mock_api, make_hass
+    device_by_stid, make_coordinator, mock_api, make_hass
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator(device["latestData"]["fullData"])
@@ -325,7 +375,7 @@ async def test_north_climate_set_hvac_mode_off_calls_set_power_false(
 
 
 async def test_north_climate_set_hvac_mode_turns_on_and_sets_mode(
-        device_by_stid, make_coordinator, mock_api, make_hass
+    device_by_stid, make_coordinator, mock_api, make_hass
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator({**device["latestData"]["fullData"], "power": 0})
@@ -339,7 +389,7 @@ async def test_north_climate_set_hvac_mode_turns_on_and_sets_mode(
 
 
 async def test_north_climate_set_fan_mode(
-        device_by_stid, make_coordinator, mock_api, make_hass
+    device_by_stid, make_coordinator, mock_api, make_hass
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator(device["latestData"]["fullData"])
@@ -352,7 +402,7 @@ async def test_north_climate_set_fan_mode(
 
 
 async def test_north_climate_set_swing_mode_on_reuses_set_tilt(
-        device_by_stid, make_coordinator, mock_api, make_hass
+    device_by_stid, make_coordinator, mock_api, make_hass
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator(device["latestData"]["fullData"])
@@ -367,7 +417,7 @@ async def test_north_climate_set_swing_mode_on_reuses_set_tilt(
 
 
 async def test_north_climate_set_temperature(
-        device_by_stid, make_coordinator, mock_api, make_hass
+    device_by_stid, make_coordinator, mock_api, make_hass
 ):
     device = device_by_stid(42)
     coordinator = make_coordinator(device["latestData"]["fullData"])
@@ -376,4 +426,74 @@ async def test_north_climate_set_temperature(
     await entity.async_set_temperature(temperature=27)
 
     mock_api.set_temperature.assert_called_once_with(device["deviceId"], 27)
-    assert entity.target_temperature == 27
+    assert entity.native_target_temperature == 27
+
+
+# ---------------------------------------------------------------------------
+# User-defined heat level mapping
+# ---------------------------------------------------------------------------
+
+
+def test_edge_two_default_mapping_is_unchanged_without_option(
+    device_by_stid, make_coordinator, mock_api
+):
+    device = device_by_stid(50)
+    coordinator = make_coordinator(device["latestData"]["fullData"])  # heatin == 2
+    entity = DuuxEdgeTwoClimate(coordinator, mock_api, device)
+
+    assert entity.preset_mode == "comfort"
+    assert entity.preset_modes == ["eco", "comfort", "boost"]
+    assert entity.extra_state_attributes["mode_mapping"]["is_custom"] is False
+
+
+async def test_edge_two_custom_mapping_changes_preset_and_command(
+    device_by_stid, make_coordinator, mock_api, make_hass
+):
+    device = device_by_stid(50)
+    coordinator = make_coordinator(device["latestData"]["fullData"])  # heatin == 2
+    mapping = {"1": "boost", "2": "eco", "3": None}
+    entity = attach_hass(
+        DuuxEdgeTwoClimate(coordinator, mock_api, device, mapping), make_hass()
+    )
+
+    assert entity.preset_mode == "eco"
+    assert entity.preset_modes == ["eco", "boost"]
+    assert entity.extra_state_attributes["mode_mapping"]["is_custom"] is True
+
+    await entity.async_set_preset_mode("boost")
+
+    mock_api.set_mode.assert_called_once_with(device["deviceId"], "1")
+    assert entity.preset_mode == "boost"
+
+
+async def test_set_preset_mode_rejects_unmapped_preset(
+    device_by_stid, make_coordinator, mock_api, make_hass
+):
+    device = device_by_stid(50)
+    coordinator = make_coordinator(device["latestData"]["fullData"])
+    entity = attach_hass(
+        DuuxEdgeTwoClimate(coordinator, mock_api, device, {"1": "eco"}), make_hass()
+    )
+
+    with pytest.raises(ValueError):
+        await entity.async_set_preset_mode("boost")
+
+
+def test_preset_mode_none_when_heat_level_missing(
+    device_by_stid, make_coordinator, mock_api
+):
+    device = device_by_stid(50)
+    coordinator = make_coordinator({"power": 1})
+    entity = DuuxEdgeTwoClimate(coordinator, mock_api, device)
+
+    assert entity.preset_mode is None
+
+
+def test_north_climate_hides_mode_mapping_attributes(
+    device_by_stid, make_coordinator, mock_api
+):
+    device = device_by_stid(42)
+    coordinator = make_coordinator(device["latestData"]["fullData"])
+    entity = DuuxNorthClimate(coordinator, mock_api, device)
+
+    assert not entity.extra_state_attributes

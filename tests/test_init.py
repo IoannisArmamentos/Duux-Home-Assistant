@@ -7,9 +7,11 @@ real coordinator's network/event-loop machinery -- that machinery is exercised
 directly in the DuuxDataUpdateCoordinator tests further down instead.
 """
 
+from typing import ClassVar
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from homeassistant.helpers.update_coordinator import UpdateFailed
 
 from custom_components.duux import (
     DuuxDataUpdateCoordinator,
@@ -18,7 +20,6 @@ from custom_components.duux import (
     async_unload_entry,
     const,
 )
-from homeassistant.helpers.update_coordinator import UpdateFailed
 
 
 class FakeConfigEntry:
@@ -30,7 +31,7 @@ class FakeConfigEntry:
 class FakeCoordinatorForSetup:
     """Stands in for DuuxDataUpdateCoordinator inside async_setup_entry tests."""
 
-    instances = []
+    instances: ClassVar[list] = []
 
     def __init__(self, hass, api, device_id, device_name, config_entry=None):
         self.hass = hass
@@ -147,6 +148,41 @@ async def test_async_setup_entry_warns_on_unrecognised_device(fake_hass):
     assert fake_hass.data[const.DOMAIN][entry.entry_id]["coordinators"] == {}
 
 
+async def test_async_setup_entry_loads_unrecognised_device_with_supported_google_type(
+    fake_hass,
+):
+    """An unknown device whose google type is supported is warned about but loaded."""
+    entry = FakeConfigEntry(data={"email": "x@example.com", "password": "y"})
+    last_word = const.DUUX_SUPPORTED_TYPES[0]
+    device = {
+        "id": 998,
+        "deviceId": "AA:UNKNOWN2",
+        "displayName": "Mystery Device",
+        "sensorTypeId": 9998,
+        "online": True,
+        "connectionType": "mqtt",
+        "sensorType": {
+            "type": 9998,
+            "name": "Mystery",
+            "googleDeviceType": f"action.devices.types.{last_word}",
+        },
+    }
+
+    with (
+        patch("custom_components.duux.DuuxAPI.login", return_value=True),
+        patch("custom_components.duux.DuuxAPI.get_devices", return_value=[device]),
+        patch(
+            "custom_components.duux.DuuxDataUpdateCoordinator",
+            FakeCoordinatorForSetup,
+        ),
+        patch("custom_components.duux.ir.async_create_issue"),
+    ):
+        result = await async_setup_entry(fake_hass, entry)
+
+    assert result is True
+    assert len(fake_hass.data[const.DOMAIN][entry.entry_id]["coordinators"]) == 1
+
+
 async def test_async_setup_entry_warns_on_non_mqtt_device(fake_hass, device_by_stid):
     entry = FakeConfigEntry(data={"email": "x@example.com", "password": "y"})
     device = device_by_stid(50)  # Edge Heater V2 fixture
@@ -210,7 +246,10 @@ async def test_coordinator_update_data_returns_api_payload(fake_hass):
     api.get_device_status.return_value = {"power": 1, "sp": 21}
 
     coordinator = DuuxDataUpdateCoordinator(
-        fake_hass, api=api, device_id="AA:BB", device_name="Test Device",
+        fake_hass,
+        api=api,
+        device_id="AA:BB",
+        device_name="Test Device",
         config_entry=MagicMock(),
     )
 
@@ -225,7 +264,10 @@ async def test_coordinator_update_data_wraps_errors_in_update_failed(fake_hass):
     api.get_device_status.side_effect = RuntimeError("connection reset")
 
     coordinator = DuuxDataUpdateCoordinator(
-        fake_hass, api=api, device_id="AA:BB", device_name="Test Device",
+        fake_hass,
+        api=api,
+        device_id="AA:BB",
+        device_name="Test Device",
         config_entry=MagicMock(),
     )
 
@@ -244,7 +286,9 @@ async def test_coordinator_update_data_wraps_errors_in_update_failed(fake_hass):
 
 
 def _make_entity(entity_id, device_id):
-    return type("RegistryEntity", (), {"entity_id": entity_id, "device_id": device_id})()
+    return type(
+        "RegistryEntity", (), {"entity_id": entity_id, "device_id": device_id}
+    )()
 
 
 async def test_async_remove_config_entry_device_removes_all_matching_entities(
