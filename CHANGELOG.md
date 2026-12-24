@@ -2,6 +2,93 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0](https://github.com/IoannisArmamentos/Duux-Home-Assistant/compare/v1.2.0...v1.3.0) (2026-12-24)
+
+* add ADR on keeping on release commits ([#147](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/147)) ([1352324](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/13523241e01a8b3ea63f17328833c13a6ac49377))
+* add CLAUDE.md ([#148](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/148)) ([f4a9060](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/f4a9060a2bfc0df65ccde469c9efebb157f7df8b))
+* add manual mutation testing with mutmut ([#170](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/170)) ([375ed98](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/375ed98c67ca9f8e7f20cf2d59af8a8eae3122bd)), references [#113](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/113)
+* add mutation testing with mutmut and tests for surviving mutants ([38d0651](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/38d0651f2ffa1cf81b911e5a5f99371bd4c6703b))
+* add ruff, pre-commit and a lint CI job ([a65ed35](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a65ed35ac463956b7edbd3c447269530793e1c65))
+* add ruff, pre-commit and a lint CI job ([#169](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/169)) ([38ad18c](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/38ad18c0a52c98bdc4c4eb38c210d7dd66ba854b)), references [#118](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/118)
+* add weekly and on-demand mutation test workflow ([e60b51c](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/e60b51cb293137f263ddc372f73d9be09a9cdfa7))
+* adds a mock Duux server for local testing ([a9b4e8a](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a9b4e8a5229909079ea417c7df48ab7780dec701))
+* adds ruff and config ([b4336b5](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/b4336b587e13a0ef6a405e7544b1bacd417a7807))
+* aligns versions ([7fac36c](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/7fac36ce8118d712195087fbb94b210c55cf8e36))
+* cover device list script and unrecognised-device load path ([f6d4095](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/f6d409512e00ab5ccec670845da5e4bebb313bde))
+* drop unused info.md and generate README device list ([cd2d13d](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/cd2d13d39d005ef9c943d8cd39495cbd61899c7e))
+* drop unused info.md and generate README device list ([#165](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/165)) ([0f6fb71](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/0f6fb71dd060ecdb449a094ebf9f093320d146fb)), references [#164](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/164)
+* exclude script entry point from coverage ([a17a7fb](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a17a7fbc159c4d114ecd3cc32ab7150b24062b70))
+* fix ([57778f4](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/57778f47af8d904f6f5cbe00d6ac0a6bc3659eda))
+* fix ([b626ed2](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/b626ed2b4b6053127a221c67b24f8b94a4663024))
+* fix device list test input ([9b34d51](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/9b34d517f81a63cf0b19f25c7588027c1de7ab85))
+* fix mutation testing CI wording in README ([5645169](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/56451696784ca4d3840ad7820532eb4faea6892a))
+* getting the config flow to auto reload the integration ([dada8d7](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/dada8d724aaed812279544520e1c328ebdd3531f))
+* keep device-not-supported issue template in sync with repair link ([3497ade](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/3497aded111ad8e22dd413d9b2d8a8a7621835ff))
+* keep device-not-supported issue template in sync with repair link ([#164](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/164)) ([215eb6c](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/215eb6c323972d910f0e374400c2ca9105221cb9))
+* label issues from templates and add a PR template ([1bf8924](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/1bf8924319e814e969bb97298be86b3b30137623))
+* label issues from templates and add a PR template ([#167](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/167)) ([e2d0d58](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/e2d0d580dd93e0a893614530325bc428e0798893))
+* merge master and fix ruff findings ([a8afe18](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a8afe185d45a360861f8d18505d3841c202246b6))
+* merge master into feat/config-flows ([a3ed0ee](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a3ed0ee8ab792d6477a40ab40ec6669388854fc6))
+* merge master into feat/config-flows ([22bcaf7](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/22bcaf7277579fda96dc4bfe5f2b3a22671c8b4c))
+* merge master into mock server branch ([a728421](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a728421e56fe1d9638e5fa6f5d7a04801e94c666))
+* merge master into pre-118 ([7a79ab7](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/7a79ab7ac3fee6a89ddbbfdff320ac4203913ba6))
+* only ignore commits tagged [skip ci] or [ci skip] in commitlint ([#145](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/145)) ([7d3e0b2](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/7d3e0b27c8f6a45d6bcad239a0800390f25518ec))
+* open a PR when a pre-* branch is pushed ([367ca32](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/367ca32e842e697ce922983c8fdb286731a95208))
+* open a PR when a pre-* branch is pushed ([#156](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/156)) ([c1b2963](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/c1b2963dcdfdea0f81c75c1a3ac078a7d4083333))
+* open pre-branch PRs with the PR bot App token ([f06c178](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/f06c17830ac5f32c401c102e8c1bf8c06571e256))
+* push release commit with deploy key ([#152](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/152)) ([fd83ed8](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/fd83ed87d91385382a0be2d5978a2b92b1f2abaa))
+* put the Whisper Flex 2 preset note under Whisper Flex 2 ([679d9b9](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/679d9b9f5d9e7c542c098e0568f77deea0b72365))
+* regenerate README device list for original Bora ([a028c47](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/a028c47dcf78bb401d161888e5937866e12c7c67))
+* **release:** 2.17.1 [skip ci] ([981b619](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/981b619f92c9da4b0278b32e83eb0fa2e0d968a8))
+* **release:** 2.17.2 [skip ci] ([bea6629](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/bea6629e84cd00e70e1e80adfdc2a7556d95cb3f))
+* **release:** 2.17.2-pre-140.1 [skip ci] ([131fabc](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/131fabcd02c8a3e97cb235815d7fff9455748542))
+* **release:** 2.17.3 [skip ci] ([97a936e](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/97a936e0d5b8efb6895550a9b0b50406c28f3e8d))
+* **release:** 2.17.4 [skip ci] ([f0a7cc7](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/f0a7cc78052cca2aad4b5813713131ea51625bc3))
+* **release:** 2.17.5 [skip ci] ([bd7f233](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/bd7f2335a460783b33781b619625be13175eb8c9))
+* **release:** 2.17.6 [skip ci] ([21ec1bd](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/21ec1bd140aa61784e17cefdca8179d20e657ea0))
+* **release:** 2.17.7 [skip ci] ([44c75ff](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/44c75ff69b85e9b1c3616f5c6a8eb57a453b8f28))
+* **release:** 2.17.8 [skip ci] ([e7ac659](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/e7ac659fab6676ecef3af16fd6875f1f42682d9c))
+* **release:** 2.18.0 [skip ci] ([376162d](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/376162d2d1a070ac0d1e7663d3383c9e283677ef))
+* **release:** 2.19.0 [skip ci] ([ecdbaf2](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/ecdbaf20ac0ddab3456c69b580b074dfc13b7a14))
+* **release:** 2.20.0 [skip ci] ([f4262a5](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/f4262a53056ca30c56c4da2aef5c841af83cf4f2))
+* **release:** 2.20.1 [skip ci] ([8f474ba](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/8f474ba6251c98ef3aac191b7524c41c62d78ef2))
+* removes request requirement ([9db164d](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/9db164db274817378b4cca3407091f5720861b17))
+* stop committing release files on prerelease branches ([#151](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/151)) ([557a253](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/557a25330fbd1b44296ecdd642f04652b0ecb5e9))
+* use commitlint.config.mjs and ignore promoted fork commits ([#154](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/154)) ([61a9348](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/61a9348df6450590d556cb6b75376988a3ec46b0))
+
+### Added
+
+* add Edge heater 2000 mock device and harden the mock server ([b1b8adb](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/b1b8adbb62fc682060b37bb061081d27a2944a6b))
+* adds the ability for the use to set the order of the mapping ([#92](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/92)) ([30cb20a](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/30cb20a3f4197aa88f2630cb9a93f572cef9515d)), closes [#28](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/28)
+* adds the parts to allow the flow to work ([645b34a](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/645b34aa32aae3676fe40c4e42ed8453ac63b2cb))
+* initial work to allow the user to pick their own config for the heat level ([def9124](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/def9124ae253fe9aa05a34c62a68d7b05724d458))
+* let users map each Edge heater's heat levels to presets ([9709e88](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/9709e8803a8785fe059e7f264519509e6977ef5f)), references [#92](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/92)
+* mock Duux server for testing without a device ([c986284](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/c986284544df01df53d7381ad257c64d9821af77))
+* swing and tilt switches for the Whisper Flex ([02e08b8](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/02e08b8d606cb6e8bb7c1ccff797ce433c678faa)), references [#125](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/125)
+* swing and tilt switches for the Whisper Flex ([#168](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/168)) ([4103cdc](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/4103cdc4ebee2766136be97144751f794c4be852)), references [#125](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/125)
+
+### Fixed
+
+* avoid ZeroDivisionError for fans without speeds and invalid connection type ([6b2758a](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/6b2758a29ea7d411a849ebcf86987b679c24fb1e))
+* avoid ZeroDivisionError for fans without speeds and invalid connection type ([#157](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/157)) ([60cf885](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/60cf88540d0afc5090189871131de41259fd7c5c)), closes [#143](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/143)
+* block preset changes on Whisper Flex 2 until they work ([#123](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/123)) ([e896936](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/e896936554eb2bdef8bce0fbf9dfaa71f838f363))
+* block preset changes on Whisper Flex 2 until they work ([#171](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/171)) ([07fd8a1](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/07fd8a1e25cf699fc2fea38cbafea2b443dd3f31)), references [#123](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/123)
+* fixes refactor change to horosc method ([#121](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/121)) ([5e7dc13](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/5e7dc13989b840bf5945fcdcf26f775f9b72e58e))
+* fixes the neo type ([#127](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/127)) ([2a663ac](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/2a663acc1eb397b6f6763bad575aae340857f668)), references [#126](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/126)
+* key diagnostics mode mappings by position, not device id ([d31cfbd](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/d31cfbd9a8786b778d7f9021e3c00bb1e9f44738))
+* merge issues ([ece6f3b](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/ece6f3beb63338bae6ffa4b14d21fdb5725bc90a))
+* only expose child lock switch on original Bora ([57817d3](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/57817d3d82896f5ac26c0423976946283693f365))
+* only expose child lock switch on original Bora ([#163](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/163)) ([2e3352b](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/2e3352b0d45941725565bf49f3cb2d7d7c1abe7b)), closes [#162](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/162), references [#162](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/162)
+* remove requests requirement so hassfest validation passes ([#144](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/144)) ([cf1a337](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/cf1a33763d99c915565ac3682c7ff0daa5bd4a10))
+* removes invalid key in manifest ([4b045f4](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/4b045f4c93301bbfa45762409d646988d6818cab))
+* require Home Assistant 2026.11 for native climate temperature ([e5b3bad](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/e5b3badd0db8e7136d0b54563eadaba829225172))
+* require Home Assistant 2026.11 for native climate temperature ([#161](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/161)) ([d1f1201](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/d1f1201d26627287c821c2ca2b1197ebf169d758))
+* restore cleaning mode switch on original Bora ([69da856](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/69da85694b23f4c880bab99c6bb12bf814a64e6f))
+* restore cleaning mode switch on original Bora ([#166](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/166)) ([8ecfdfc](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/8ecfdfc29e2b4b37ca7b452b34649e958671a6cf)), references [#163](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/163)
+* set min_temp to 5 for Duux Threesixty 2023 ([#140](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/140)) ([202ee77](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/202ee7717d4a3f1f5837b3fffa00873455c3381d))
+* use native temperature properties in climate entity ([#160](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/160)) ([0b20fbc](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/0b20fbc1659023c051be70f8a8547078ca48d4e6)), closes [#159](https://github.com/IoannisArmamentos/Duux-Home-Assistant/issues/159)
+* use native temperature properties on climate entities ([022de80](https://github.com/IoannisArmamentos/Duux-Home-Assistant/commit/022de80b133f241433f2526b6fe929d936de2b56))
+
 ## [2.20.1](https://github.com/SSmale/Duux-Home-Assistant/compare/v2.20.0...v2.20.1) (2026-12-23)
 
 * put the Whisper Flex 2 preset note under Whisper Flex 2 ([679d9b9](https://github.com/SSmale/Duux-Home-Assistant/commit/679d9b9f5d9e7c542c098e0568f77deea0b72365))
@@ -530,6 +617,7 @@ All notable changes to this project will be documented in this file.
 * [ ] Add sensor entities for power consumption
 * [ ] Local API support (if available)
 * [ ] Energy dashboard integration
+
 
 
 
